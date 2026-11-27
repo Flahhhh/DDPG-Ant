@@ -11,7 +11,7 @@ from torch import nn
 from net import FCNetwork, FVNetwork
 from buffer import ReplayBuffer
 
-class PPO:
+class DDPG:
     def __init__(self, train_cfg, model_cfg, buffer_cfg):
         self.train_cfg = train_cfg
         self.model_cfg = model_cfg
