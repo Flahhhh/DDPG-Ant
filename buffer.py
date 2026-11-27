@@ -26,7 +26,7 @@ class ReplayBuffer:
         self.entry_idx = (self.entry_idx+1) % self.size
 
     def sample(self):
-        idxs = np.random.sample(self.entries)
+        idxs = np.random.randint(0, self.entries, size=self.batch_size)
 
         return (
             self.states[idxs], self.actions[idxs],

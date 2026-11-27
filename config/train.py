@@ -5,12 +5,19 @@ class TrainCfg:
     name: str = "DDPG-Ant"
     model_save_freq: int = 500
 
-    epochs: int = 32_000
+    epochs: int = 6_000
     obs_space: int = 105
     action_space: int = 8
+    min_action: float = -1.0
+    max_action: float = 1.0
 
-    actor_lr: float = 0.05
-    critic_lr: float = 0.05
-    critic_update_ration: float = 0.005
+    actor_lr: float = 0.0003
+    actor_grad_norm: float = 0.5
+    actor_tau: float = 0.001
+    critic_lr: float = 0.001
+    critic_grad_norm: float = 1.0
+    critic_tau: float = 0.001
 
-    gamma: float = 0.99
+    gamma: float = 1
+    init_exploration_ratio: float = 0.3
+    exploration_decaying_steps: int = int(epochs * 0.9)
